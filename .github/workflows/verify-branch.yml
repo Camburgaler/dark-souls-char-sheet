@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: 20.x
       - name: Install
-        run: npm ci > install_output.txt 2>&1
+        run: npm install --no-audit --no-fund > install_output.txt 2>&1
         shell: bash
         continue-on-error: true
       - name: Test
@@ -41,5 +41,5 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: 103,
-              body: 'Branch verification output:\n**npm ci** (tail):\n```\n' + install.slice(-1500) + '\n```\n**npm test** (tail):\n```\n' + test.slice(-3000) + '\n```\n**npm run build** (tail):\n```\n' + build.slice(-2000) + '\n```'
+              body: 'Branch verification output:\n**npm install** (tail):\n```\n' + install.slice(-1200) + '\n```\n**npm test** (tail):\n```\n' + test.slice(-3500) + '\n```\n**npm run build** (tail):\n```\n' + build.slice(-2500) + '\n```'
             });
