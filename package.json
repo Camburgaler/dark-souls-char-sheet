@@ -40,7 +40,7 @@
         "web-vitals": "^4.0.0"
     },
     "overrides": {
-        "eslint-plugin-jest": "^26.10.0"
+        "eslint-plugin-jest": "^26.0.0"
     },
     "scripts": {
         "predeploy": "npm run build",

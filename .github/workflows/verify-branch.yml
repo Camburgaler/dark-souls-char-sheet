@@ -42,6 +42,7 @@ jobs:
             function slurp(name) {
               try { return fs.readFileSync(name, 'utf8'); } catch (e) { return '(missing)'; }
             }
+            const install = slurp('install_output.txt');
             const versions = slurp('versions_output.txt');
             const test = slurp('test_output.txt');
             const build = slurp('build_output.txt');
@@ -50,5 +51,5 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: 103,
-              body: 'Branch verification output:\n**versions**:\n```\n' + versions.slice(-2500) + '\n```\n**npm test** (tail):\n```\n' + test.slice(-2500) + '\n```\n**npm run build** (tail):\n```\n' + build.slice(-2000) + '\n```\n**build without eslint plugin** (tail):\n```\n' + noeslint.slice(-2000) + '\n```'
+              body: 'Branch verification output:\n**npm install** (tail):\n```\n' + install.slice(-1500) + '\n```\n**versions**:\n```\n' + versions.slice(-2500) + '\n```\n**npm test** (tail):\n```\n' + test.slice(-2500) + '\n```\n**npm run build** (tail):\n```\n' + build.slice(-2000) + '\n```\n**build without eslint plugin** (tail):\n```\n' + noeslint.slice(-2000) + '\n```'
             });
