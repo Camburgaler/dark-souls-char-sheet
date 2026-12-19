@@ -18,12 +18,20 @@ jobs:
         run: npm install --no-audit --no-fund > install_output.txt 2>&1
         shell: bash
         continue-on-error: true
+      - name: Versions
+        run: npm ls eslint eslint-plugin-jest eslint-config-react-app eslint-plugin-react-hooks > versions_output.txt 2>&1
+        shell: bash
+        continue-on-error: true
       - name: Test
         run: CI=true npm test > test_output.txt 2>&1
         shell: bash
         continue-on-error: true
       - name: Build
         run: npm run build > build_output.txt 2>&1
+        shell: bash
+        continue-on-error: true
+      - name: Build without eslint plugin
+        run: DISABLE_ESLINT_PLUGIN=true npm run build > build_noeslint_output.txt 2>&1
         shell: bash
         continue-on-error: true
       - name: Comment
@@ -34,12 +42,13 @@ jobs:
             function slurp(name) {
               try { return fs.readFileSync(name, 'utf8'); } catch (e) { return '(missing)'; }
             }
-            const install = slurp('install_output.txt');
+            const versions = slurp('versions_output.txt');
             const test = slurp('test_output.txt');
             const build = slurp('build_output.txt');
+            const noeslint = slurp('build_noeslint_output.txt');
             await github.rest.issues.createComment({
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: 103,
-              body: 'Branch verification output:\n**npm install** (tail):\n```\n' + install.slice(-1200) + '\n```\n**npm test** (tail):\n```\n' + test.slice(-3500) + '\n```\n**npm run build** (tail):\n```\n' + build.slice(-2500) + '\n```'
+              body: 'Branch verification output:\n**versions**:\n```\n' + versions.slice(-2500) + '\n```\n**npm test** (tail):\n```\n' + test.slice(-2500) + '\n```\n**npm run build** (tail):\n```\n' + build.slice(-2000) + '\n```\n**build without eslint plugin** (tail):\n```\n' + noeslint.slice(-2000) + '\n```'
             });
