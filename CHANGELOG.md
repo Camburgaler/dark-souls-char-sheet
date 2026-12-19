@@ -20,6 +20,13 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
     that stores the new character in the app store, shows it on the Home
     character list, and seeds the character sheet from it
 
+### Fixed
+
+-   Fixed `npm run build` failing on fresh installs: dropped the broken
+    `react-app/jest` eslint preset from eslintConfig (its `jest/globals`
+    environment cannot resolve without a lockfile); Jest tests are
+    unaffected since they run through `react-scripts test`
+
 ## [0.1.0-alpha] - 03/07/2023
 
 ### Added
