@@ -1,6 +1,7 @@
 import { Grid, Typography } from "@mui/material";
 import React from "react";
 import { useParams } from "react-router-dom";
+import { useSelector } from "react-redux";
 import BasicInformation from "./BasicInformation";
 import Dialogs from "./Dialogs";
 import {
@@ -20,7 +21,21 @@ import MiddleColumn from "./middle-column/MiddleColumn";
 import RightColumn from "./right-column/RightColumn";
 
 function CharacterSheet() {
-    const [character, setCharacter] = React.useState(DEFAULT_CHARACTER);
+    const params = useParams();
+    const createdCharacters = useSelector((state) => state.characters);
+    const created = createdCharacters.find(
+        (character) => character.uuid === params.uuid
+    );
+    const [character, setCharacter] = React.useState(
+        created
+            ? {
+                  ...DEFAULT_CHARACTER,
+                  characterName: created.name,
+                  selectedClass: created.class,
+                  level: created.level,
+              }
+            : DEFAULT_CHARACTER
+    );
     const [proficiencySelectionDialogOpen, setProficiencySelectionDialogOpen] =
         React.useState(false);
     const [deprivedSavingThrowsDialogOpen, setDeprivedSavingThrowsDialogOpen] =
@@ -41,8 +56,6 @@ function CharacterSheet() {
     const [combatPositionDialogOpen, setCombatPositionDialogOpen] =
         React.useState(false);
     const appVersion = require("../../package.json").version;
-    const params = useParams();
-    console.log(params.uuid);
 
     const handleChange = (event) => {
         const name = event.target.name;

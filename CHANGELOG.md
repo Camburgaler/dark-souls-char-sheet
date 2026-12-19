@@ -16,6 +16,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 -   [DSCS-32](https://camburgaler.atlassian.net/browse/DSCS-32): Create Home Screen
 -   [DSCS-34](https://camburgaler.atlassian.net/browse/DSCS-34): Create Rules/PDF Screen
+-   Implement the Character Creation screen: a name, class and level form
+    that stores the new character in the app store, shows it on the Home
+    character list, and seeds the character sheet from it
 
 ## [0.1.0-alpha] - 03/07/2023
 

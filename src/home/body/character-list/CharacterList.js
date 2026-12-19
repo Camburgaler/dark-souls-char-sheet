@@ -12,8 +12,10 @@ import CharacterCard from "./CharacterCard";
 function CharacterList(props) {
     const params = useParams();
     const user = useSelector((state) => state.user);
-    const characters = require("../../../data/characters.json").filter(
-        (character) => {
+    const createdCharacters = useSelector((state) => state.characters);
+    const characters = require("../../../data/characters.json")
+        .concat(createdCharacters)
+        .filter((character) => {
             if (window.location.href.indexOf("friend") > -1) {
                 if (character.account === params.uuid) {
                     return character;
