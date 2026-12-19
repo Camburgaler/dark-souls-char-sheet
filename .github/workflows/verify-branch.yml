@@ -8,20 +8,22 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20.x
-          cache: npm
       - name: Install
-        run: npm ci
+        run: npm ci > install_output.txt 2>&1
+        shell: bash
+        continue-on-error: true
       - name: Test
-        run: CI=true npm test 2>&1 | tail -n 150 > test_output.txt
+        run: CI=true npm test > test_output.txt 2>&1
         shell: bash
         continue-on-error: true
       - name: Build
-        run: npm run build 2>&1 | tail -n 100 > build_output.txt
+        run: npm run build > build_output.txt 2>&1
         shell: bash
         continue-on-error: true
       - name: Comment
@@ -29,11 +31,15 @@ jobs:
         with:
           script: |
             const fs = require('fs');
-            const test = fs.existsSync('test_output.txt') ? fs.readFileSync('test_output.txt', 'utf8') : '(no test output)';
-            const build = fs.existsSync('build_output.txt') ? fs.readFileSync('build_output.txt', 'utf8') : '(no build output)';
+            function slurp(name) {
+              try { return fs.readFileSync(name, 'utf8'); } catch (e) { return '(missing)'; }
+            }
+            const install = slurp('install_output.txt');
+            const test = slurp('test_output.txt');
+            const build = slurp('build_output.txt');
             await github.rest.issues.createComment({
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: 103,
-              body: 'Branch verification output:\n**npm test**:\n```\n' + test.slice(-3000) + '\n```\n**npm run build**:\n```\n' + build.slice(-2000) + '\n```'
+              body: 'Branch verification output:\n**npm ci** (tail):\n```\n' + install.slice(-1500) + '\n```\n**npm test** (tail):\n```\n' + test.slice(-3000) + '\n```\n**npm run build** (tail):\n```\n' + build.slice(-2000) + '\n```'
             });
