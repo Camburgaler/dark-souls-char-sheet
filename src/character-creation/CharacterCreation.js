@@ -83,10 +83,11 @@ function CharacterCreation(props) {
                                 value={name}
                                 onChange={(event) => setName(event.target.value)}
                                 error={submitted && nameError}
-                                helperText=
+                                helperText={
                                     submitted && nameError
                                         ? "Name your character"
                                         : ""
+                                }
                             />
                         </Grid>
                         <Grid item>
